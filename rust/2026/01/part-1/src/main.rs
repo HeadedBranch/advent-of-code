@@ -3,11 +3,11 @@ use std::io::{BufRead, BufReader};
 use std::time::Instant;
 
 fn main() {
-    let start = Instant::now();
     let file = File::open("../input").unwrap();
     let mut reader = BufReader::new(file);
     let result: u64;
     let mut ids = Vec::new();
+    let start = Instant::now();
     loop {
         let mut line = String::new();
         let len = reader.read_line(&mut line);
