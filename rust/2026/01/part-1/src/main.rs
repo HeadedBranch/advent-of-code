@@ -12,7 +12,6 @@ fn main() {
         if matches!(len, Ok(0)) {
             ids.sort_by_key(|(_, y)| -*y);
             ids.truncate(3);
-            println!("{ids:?}");
             result = ids.iter().map(|(x, _)| *x).product();
             break;
         }

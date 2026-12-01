@@ -9,21 +9,26 @@ fn main() {
     loop {
         let mut line = String::new();
         let len = reader.read_line(&mut line);
-        if let Ok(0) = len {
-            break
+        if matches!(len, Ok(0)) {
+            break;
         }
         let mut line = line.bytes();
         let _ = line.next_back();
         let increase = line.next() == Some(b'R');
         let mut delta: i32 = 0;
-        for x in line { delta *= 10; delta += i32::from(x) - 48 };
+        for x in line {
+            delta *= 10;
+            delta += i32::from(x) - 48;
+        }
         if increase {
-            position += delta
+            position += delta;
         } else {
-            position -= delta
+            position -= delta;
         }
         position %= 100;
-        if position == 0 { count += 1 }
-    };
+        if position == 0 {
+            count += 1;
+        }
+    }
     println!("{count}");
 }
