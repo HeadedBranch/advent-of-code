@@ -9,7 +9,7 @@ fn main() {
     loop {
         let mut line = String::new();
         let len = reader.read_line(&mut line);
-        if let Ok(0) = len {
+        if matches!(len, Ok(0)) {
             ids.sort_by_key(|(_, y)| -*y);
             ids.truncate(3);
             println!("{ids:?}");
@@ -21,7 +21,7 @@ fn main() {
         match ids.iter().position(|(x, _)| *x == id) {
             Some(pos) => ids[pos] = (ids[pos].0, ids[pos].1 + 1),
             None => ids.push((id, 1)),
-        };
+        }
     }
     println!("{result}");
 }
