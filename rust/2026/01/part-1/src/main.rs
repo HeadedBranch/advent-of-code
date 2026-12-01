@@ -1,7 +1,9 @@
 use std::fs::File;
 use std::io::{BufRead, BufReader};
+use std::time::Instant;
 
 fn main() {
+    let start = Instant::now();
     let file = File::open("../input").unwrap();
     let mut reader = BufReader::new(file);
     let result: u64;
@@ -22,5 +24,5 @@ fn main() {
             None => ids.push((id, 1)),
         }
     }
-    println!("{result}");
+    println!("{result}: {:?}", start.elapsed());
 }
