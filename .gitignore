@@ -1,6 +1,5 @@
 *input
 *test
 rust/**/target
-rust/**/Cargo.lock
 *.idea
 cookies.txt
