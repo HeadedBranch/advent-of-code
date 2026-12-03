@@ -1,10 +1,11 @@
+use rayon::prelude::*;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 
 fn main() {
+    let start = std::time::Instant::now();
     let file = File::open("../input").unwrap();
     let mut reader = BufReader::new(file);
-    let mut result = 0;
     let mut tree_positions = std::collections::HashSet::new();
     let mut y = 0;
     loop {
@@ -22,17 +23,22 @@ fn main() {
         });
         y += 1;
     }
-    tree_positions.iter().for_each(|p| {
-        for mut a in 1..=y {
-            for b in 0..a {
-                if tree_positions.contains(&(p.0 + (a - b), p.1 + b))
-                    && tree_positions.contains(&(p.0 + (a - 2 * b), p.1 + a))
-                    && tree_positions.contains(&(p.0 - b, p.1 + (a - b)))
-                {
-                    result += 1;
+    let result: i32 = tree_positions
+        .par_iter()
+        .map(|p| {
+            let mut count = 0;
+            for a in 1..=y {
+                for b in 0..a {
+                    if tree_positions.contains(&(p.0 + (a - b), p.1 + b))
+                        && tree_positions.contains(&(p.0 + (a - 2 * b), p.1 + a))
+                        && tree_positions.contains(&(p.0 - b, p.1 + (a - b)))
+                    {
+                        count += 1;
+                    }
                 }
             }
-        }
-    });
-    println!("{result}");
+            count
+        })
+        .sum();
+    println!("{result}, {:?}", start.elapsed());
 }
